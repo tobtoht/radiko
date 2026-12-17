@@ -15,5 +15,4 @@ COPY --from=stagex/core-xz . /
 COPY --from=stagex/core-sed . /
 COPY --from=stagex/core-grep . /
 COPY --from=stagex/core-gawk . /
-COPY --from=stagex/core-bc . /
 COPY --from=stagex/core-bash /bin/bash /bin/sh
