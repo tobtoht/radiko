@@ -9,16 +9,13 @@ COPY --from=stagex/core-mold . /
 COPY --from=stagex/core-onetbb . /
 COPY --from=stagex/core-make . /
 COPY --from=stagex/core-binutils . /
-COPY --from=stagex/core-libucontext . /
 COPY --from=stagex/core-libzstd . /
 COPY --from=stagex/core-flex . /
 COPY --from=stagex/core-bison . /
 COPY --from=stagex/core-perl . /
-COPY --from=stagex/core-texinfo . /
 COPY --from=stagex/core-gawk . /
 COPY --from=stagex/core-zlib . /
 COPY --from=stagex/core-gmp . /
-COPY --from=stagex/core-isl . /
 COPY --from=stagex/core-mpc . /
 COPY --from=stagex/core-mpfr . /
 COPY --from=stagex/core-libatomic_ops /usr/lib/libatomic_ops.so /usr/lib/libatomic.so
@@ -75,6 +72,7 @@ RUN --network=none <<-EOF
 		--infodir=/usr/share/info \
 		--libdir=/usr/lib \
 		--disable-cet \
+		--disable-doc \
 		--disable-fixed-point \
 		--disable-nls \
 		--disable-libsanitizer \
@@ -101,7 +99,6 @@ RUN --network=none <<-EOF
     --with-gmp \
     --with-gnu-as \
     --with-gnu-ld \
-    --with-isl \
     --with-mpc \
     --with-mpfr \
     --with-system-zlib \
@@ -109,6 +106,7 @@ RUN --network=none <<-EOF
     --with-linker-hash-style=gnu \
 		--with-gxx-include-dir=/usr/include/c++/15.2.0 \
 		--with-gxx-libcxx-include-dir=/usr/include/c++/v1 \
+		--without-isl \
     libat_cv_have_ifunc=no
 	make -j "$(nproc)"
 EOF

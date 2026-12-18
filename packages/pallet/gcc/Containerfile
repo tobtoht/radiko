@@ -1,12 +1,8 @@
 FROM scratch
 COPY --from=stagex/core-musl . /
-COPY --from=stagex/core-musl-fts . /
-COPY --from=stagex/core-musl-obstack . /
-COPY --from=stagex/core-argp-standalone . /
 COPY --from=stagex/core-gcc . /
 COPY --from=stagex/core-mpfr . /
 COPY --from=stagex/core-mpc . /
-COPY --from=stagex/core-isl . /
 COPY --from=stagex/core-gmp . /
 COPY --from=stagex/core-zlib . /
 COPY --from=stagex/core-libzstd . /

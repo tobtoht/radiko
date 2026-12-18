@@ -14,12 +14,11 @@ COPY --from=stagex/core-autoconf . /
 COPY --from=stagex/core-automake . /
 COPY --from=stagex/core-libtool . /
 COPY --from=stagex/core-gettext . /
-COPY --from=stagex/core-po4a . /
 ADD fetch/xz-${VERSION}.tar.gz .
 WORKDIR /xz-${VERSION}
 RUN --network=none <<-EOF
 	set -ex
-	./autogen.sh
+	./autogen.sh --no-po4a
 	./configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \
